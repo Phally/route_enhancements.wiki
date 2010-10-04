@@ -1,4 +1,15 @@
-The QueryStringParseRoute parses GET parameters. It can pass the parameters to your action or pass them as named parameters. They can be passed as a different name or ignored. You can even set conditions for the parameters, like you can with normal named elements in routes. Great when dealing with legacy urls.
+The QueryStringParseRoute parses GET parameters. It can pass the parameters to your action or pass them as named parameters. They can be passed as a different name or ignored. You can even set conditions for the parameters, like you can with normal named elements in routes. Great when dealing with legacy urls. Full examples are at the bottom.
+
+## GET routing
+
+You can route on GET parameters bij using a colon (:) in front of the default value. Example:
+
+```php5
+<?php
+    // URL: /page.php?do=show&color=blue
+    array('controller' => 'cars', 'action' => ':do');
+?>
+```
 
 ## Options
 
