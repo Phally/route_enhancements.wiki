@@ -58,6 +58,7 @@ To ignore GET parameters you can use this syntax:
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -80,6 +81,7 @@ To ignore GET parameters you can use this syntax:
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -104,6 +106,7 @@ To ignore GET parameters you can use this syntax:
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -127,6 +130,7 @@ To ignore GET parameters you can use this syntax:
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
