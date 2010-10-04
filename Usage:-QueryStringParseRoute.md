@@ -1,0 +1,32 @@
+The QueryStringParseRoute parses GET parameters. It can pass the parameters to your action or pass them as named parameters. They can be passed as a different name or ignored. You can even set conditions for the parameters, like you can with normal named elements in routes. Great when dealing with legacy urls.
+
+## Options
+
+When using this route, the GET parameters will automatically be converted to named parameters. You can add them to 'pass' to make them pass to your action. Sometimes you want to map GET parameters to named parameters with different names. This can be done with the 'aliases' key. It is also possible to ignore certain GET parameters by using the 'ignore' key.
+
+### Pass
+Passing can be done with the following syntax, you can recognise this from the default cake behavior.
+```php5
+<?php
+    // URL: /page.php?item=car&color=blue
+    array('pass' => array('item', 'color'));
+?>
+```
+
+### Aliases
+To change the names on how GET parameters are passed to the named parameters you can use this syntax:
+```php5
+<?php
+    // URL: /page.php?item=car&color=blue
+    array('aliases' => array('item' => 'vehicle'));
+?>
+```
+
+### Ignore
+To ignore GET parameters you can use this syntax:
+```php5
+<?php
+    // URL: /page.php?item=car&color=blue
+    array('ignore' => array('item'));
+?>
+```
