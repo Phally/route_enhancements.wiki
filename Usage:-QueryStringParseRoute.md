@@ -65,6 +65,7 @@ To ignore GET parameters you can use this syntax:
             'action' => ':doaction'
         ), 
         array(
+            'routeClass' => 'QueryStringParseRoute',
             'pass' => array('id')
         )
     );
@@ -86,6 +87,7 @@ To ignore GET parameters you can use this syntax:
             'action' => ':doaction'
         ), 
         array(
+            'routeClass' => 'QueryStringParseRoute',
             'doaction' => 'show|edit',
             'id' => '[0-9]+',
             'pass' => array('id')
@@ -107,8 +109,9 @@ To ignore GET parameters you can use this syntax:
         array(
             'controller' => 'pages',
             'action' => 'index'
-        ), 
+        ),
         array(
+            'routeClass' => 'QueryStringParseRoute',
             'pass' => array('id'),
             'ignore' => array('doaction')
         )
@@ -131,6 +134,7 @@ To ignore GET parameters you can use this syntax:
             'action' => 'index'
         ), 
         array(
+            'routeClass' => 'QueryStringParseRoute',
             'pass' => array('id'),
             'aliases' => array('page' => 'pagenumber'),
             'ignore' => array('doaction')
