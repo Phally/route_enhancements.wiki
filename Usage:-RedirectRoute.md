@@ -25,6 +25,7 @@ You can have permanent and temporary redirects. RedirectRoute will always do a p
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/old/url/*',
         array(
@@ -46,6 +47,7 @@ You can have permanent and temporary redirects. RedirectRoute will always do a p
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -68,6 +70,7 @@ You can have permanent and temporary redirects. RedirectRoute will always do a p
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -91,6 +94,7 @@ You can have permanent and temporary redirects. RedirectRoute will always do a p
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -115,6 +119,7 @@ You can have permanent and temporary redirects. RedirectRoute will always do a p
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
@@ -138,6 +143,7 @@ You can have permanent and temporary redirects. RedirectRoute will always do a p
 
 ```php5
 <?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
     Router::connect(
         '/page.php',
         array(
