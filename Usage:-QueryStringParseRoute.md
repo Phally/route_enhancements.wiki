@@ -2,7 +2,7 @@ The QueryStringParseRoute parses GET parameters. It can pass the parameters to y
 
 ## GET routing
 
-You can route on GET parameters bij using a colon (:) in front of the default value. Example:
+You can route on GET parameters bij using a colon (:) followed by the name of the GET parameter. Example:
 
 ```php5
 <?php
@@ -39,5 +39,18 @@ To ignore GET parameters you can use this syntax:
 <?php
     // URL: /page.php?item=car&color=blue
     array('ignore' => array('item'));
+?>
+```
+
+## Full examples
+
+### Simple GET routing
+
+**Url**: /page.php?doaction=show&id=5
+**To**: /pages/show/5
+
+```php5
+<?php
+   Router::url('/page.php', array('controller' => 'pages', 'action' => ':doaction'), array('pass' => array('id')));
 ?>
 ```
