@@ -1,0 +1,1 @@
+In this plugin are two custom route classes. Both classes are in the same file.
