@@ -1,4 +1,8 @@
-The QueryStringParseRoute parses GET parameters. It can pass the parameters to your action or pass them as named parameters. They can be passed as a different name or ignored. You can even set conditions for the parameters, like you can with normal named elements in routes. Great when dealing with legacy urls. **Full examples are at the bottom.**
+The QueryStringParseRoute parses GET parameters. It can pass the parameters to your action or pass them as named parameters. They can be passed as a different name or ignored. You can even set conditions for the parameters, like you can with normal named elements in routes.
+
+**Great when dealing with legacy urls.**
+
+Some full examples are at the bottom.
 
 ## GET routing
 
@@ -65,7 +69,7 @@ To ignore GET parameters you can use this syntax:
 ?>
 ```
 
-### GET routing with a GET parameter condition
+### GET routing with GET parameter conditions
 
 **Url**: /page.php?doaction=edit&id=5
 
@@ -81,7 +85,53 @@ To ignore GET parameters you can use this syntax:
         ), 
         array(
             'doaction' => 'show|edit',
+            'id' => '[0-9]+',
             'pass' => array('id')
+        )
+    );
+?>
+```
+
+### GET parameters as named parameters
+
+**Url**: /page.php?doaction=index&id=5&page=3
+
+**To**: /pages/index/5/page:3
+
+```php5
+<?php
+    Router::connect(
+        '/page.php',
+        array(
+            'controller' => 'pages',
+            'action' => 'index'
+        ), 
+        array(
+            'pass' => array('id'),
+            'ignore' => array('doaction')
+        )
+    );
+?>
+```
+
+### GET parameters as aliased named parameters
+
+**Url**: /page.php?doaction=index&id=5&page=3
+
+**To**: /pages/index/5/pagenumber:3
+
+```php5
+<?php
+    Router::connect(
+        '/page.php',
+        array(
+            'controller' => 'pages',
+            'action' => 'index'
+        ), 
+        array(
+            'pass' => array('id'),
+            'aliases' => array('page' => 'pagenumber'),
+            'ignore' => array('doaction')
         )
     );
 ?>
