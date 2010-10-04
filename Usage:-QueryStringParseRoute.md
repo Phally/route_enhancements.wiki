@@ -47,10 +47,11 @@ To ignore GET parameters you can use this syntax:
 ### Simple GET routing
 
 **Url**: /page.php?doaction=show&id=5
-**To**: /pages/show/5
+
+**To**: /pages/show/5*
 
 ```php5
 <?php
-   Router::url('/page.php', array('controller' => 'pages', 'action' => ':doaction'), array('pass' => array('id')));
+   Router::connect('/page.php', array('controller' => 'pages', 'action' => ':doaction'), array('pass' => array('id')));
 ?>
 ```
