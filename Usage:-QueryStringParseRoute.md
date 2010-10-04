@@ -13,7 +13,7 @@ You can route on GET parameters bij using a colon (:) followed by the name of th
 
 ## Options
 
-When using this route, the GET parameters will automatically be converted to named parameters. You can add them to 'pass' to make them pass to your action. Sometimes you want to map GET parameters to named parameters with different names. This can be done with the 'aliases' key. It is also possible to ignore certain GET parameters by using the 'ignore' key.
+When using this route class, the GET parameters will automatically be converted to named parameters. You can add them to `'pass'` to make them pass to your action. Sometimes you want to map GET parameters to named parameters with different names. This can be done with the `'aliases'` key. It is also possible to ignore certain GET parameters by using the `'ignore'` key.
 
 ### Pass
 Passing can be done with the following syntax, you can recognise this from the default cake behavior.
@@ -48,10 +48,41 @@ To ignore GET parameters you can use this syntax:
 
 **Url**: /page.php?doaction=show&id=5
 
-**To**: /pages/show/5*
+**To**: /pages/show/5
 
 ```php5
 <?php
-   Router::connect('/page.php', array('controller' => 'pages', 'action' => ':doaction'), array('pass' => array('id')));
+    Router::connect(
+        '/page.php',
+        array(
+            'controller' => 'pages',
+            'action' => ':doaction'
+        ), 
+        array(
+            'pass' => array('id')
+        )
+    );
+?>
+```
+
+### GET routing with a GET parameter condition
+
+**Url**: /page.php?doaction=edit&id=5
+
+**To**: /pages/edit/5
+
+```php5
+<?php
+    Router::connect(
+        '/page.php',
+        array(
+            'controller' => 'pages',
+            'action' => ':doaction'
+        ), 
+        array(
+            'doaction' => 'show|edit',
+            'pass' => array('id')
+        )
+    );
 ?>
 ```
