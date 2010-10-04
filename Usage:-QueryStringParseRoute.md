@@ -2,6 +2,8 @@ The QueryStringParseRoute parses GET parameters. It can pass the parameters to y
 
 **Great when dealing with legacy urls.**
 
+When you are using this, you might consider using the [[RedirectRoute|Usage: RedirectRoute]] instead.
+
 Some full examples are at the bottom.
 
 ## GET routing
