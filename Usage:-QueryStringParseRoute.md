@@ -73,6 +73,30 @@ To ignore GET parameters you can use this syntax:
 ?>
 ```
 
+### Advanced temporary GET redirect
+
+**Url**: /page.php?doaction=users.show&id=5
+
+**To**: /users/show/5
+
+```php5
+<?php
+    App::import('Lib', 'RouteEnhancements.RouteClasses');
+    Router::connect(
+        '/page.php',
+        array(
+            'controller' => ':doaction{/([a-z]+)\.[a-z]+/}',
+            'action' => ':doaction{/[a-z]+\.([a-z]+)/}'
+        ), 
+        array(
+            'routeClass' => 'RedirectRoute',
+            'pass' => array('id'),
+            'permanent' => false
+        )
+    );
+?>
+```
+
 ### GET routing with GET parameter conditions
 
 **Url**: /page.php?doaction=edit&id=5
