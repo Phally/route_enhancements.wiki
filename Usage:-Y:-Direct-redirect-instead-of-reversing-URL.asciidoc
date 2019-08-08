@@ -1,11 +1,12 @@
 Hello,
 
 this library can be changed a little bit to just provide redirections instead of going to ::reverse which can sometimes gives you wrong URL.
+protected function redirect($params) {
+    $url = BASE_PATH . $params['controller'];
 
-   protected function redirect($params) {
-    $url = FULL_BASE_URL .'/'. $params['controller'];
-
-    if ($params['action'] !== 'index') {
+    // RM: Don't add index ... cakePHP use it automatically if not specified
+    // RM: In case args are not empty, we need to add index
+    if ($params['action'] !== 'index' || !empty($params['_args_'])) {
       $url .= '/' . $params['action'];
     }
 
@@ -14,7 +15,11 @@ this library can be changed a little bit to just provide redirections instead of
       $url .= '/' . $params['_args_'];
     }
 
-    $url .= '?' . http_build_query ($params['named']);
+    // RM: Example, $_GET['model_id']
+    if (!empty($params['named'])) {
+      $url .= '?' . http_build_query ($params['named']);
+    }
+
     if ($this->options['permanent']) {
       $code = 301;
       $status = 'Moved Permanently';
