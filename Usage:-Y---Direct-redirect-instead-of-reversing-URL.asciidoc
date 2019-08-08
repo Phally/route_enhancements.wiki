@@ -16,5 +16,5 @@ this library can be changed a little bit to just provide redirections instead of
 
      $this->header('HTTP/1.1 ' . $code . ' ' . $status);
      $this->header('Location: ' . $url);
-     $this->_stop();
+     exit;
 }
