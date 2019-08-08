@@ -1,0 +1,29 @@
+Hello,
+
+this library can be changed a little bit to just provide redirections instead of going to ::reverse which can sometimes gives you wrong URL.
+
+   protected function redirect($params) {
+    $url = FULL_BASE_URL .'/'. $params['controller'];
+
+    if ($params['action'] !== 'index') {
+      $url .= '/' . $params['action'];
+    }
+
+    // RM: Example: /jobs/job_form/6978 (id at the end is _args_)
+    if (!empty($params['_args_'])) {
+      $url .= '/' . $params['_args_'];
+    }
+
+    $url .= '?' . http_build_query ($params['named']);
+    if ($this->options['permanent']) {
+      $code = 301;
+      $status = 'Moved Permanently';
+    } else {
+      $code = 302;
+      $status = 'Found';
+    }
+
+    $this->header('HTTP/1.1 ' . $code . ' ' . $status);
+    $this->header('Location: ' . $url);
+    exit;
+  }
